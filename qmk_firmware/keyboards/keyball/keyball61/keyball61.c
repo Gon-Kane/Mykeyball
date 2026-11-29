@@ -25,8 +25,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 // SPLIT_HAND_MATRIX_GRIDで使うピンを起動直後にプルアップする
 #ifdef MCU_RP
 void board_init(void) {
-    setPinInputHigh(F7);  // GP26: 右手側はHIGHのまま → 右手と判定される
-    setPinInputHigh(D7);  // GP6:  念のため同様に設定
+    // SPLIT_HAND_MATRIX_GRIDピンのフローティング防止
+    setPinInputHigh(F7);  // GP26
+    setPinInputHigh(D7);  // GP6
+
+    // ROW_PINSのフローティング防止
+    setPinInputHigh(D4);  // GP4
+    setPinInputHigh(C6);  // GP5
+    setPinInputHigh(E6);  // GP7
+    setPinInputHigh(B4);  // GP8
 }
 #endif
 
