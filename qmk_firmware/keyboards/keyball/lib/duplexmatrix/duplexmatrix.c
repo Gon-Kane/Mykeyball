@@ -41,6 +41,7 @@ static pin_t col_pins[PINNUM_COL] = MATRIX_COL_PINS;
 
 static inline void set_pin_input(pin_t pin) {
     setPinInputHigh(pin);
+    wait_us(10);  // プルアップが安定するまで待つ
 }
 
 static void set_pins_input(pin_t* pins, uint8_t n) {
