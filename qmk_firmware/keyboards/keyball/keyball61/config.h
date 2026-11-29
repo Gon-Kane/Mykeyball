@@ -24,20 +24,21 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define MATRIX_ROW_PINS     { D4, C6, D7, E6, B4 }
 #define MATRIX_COL_PINS     { F4, F5, F6, F7 }
 #define MATRIX_MASKED
-#define DEBOUNCE            50
+#define DEBOUNCE            5
 
 // マトリクススキャン時の安定待ち時間を長めにする（デフォルトは1〜5μs程度）1行
 // 行・列スキャン切り替え時にウェイト(セトリング)する ！行
 #define MATRIX_IO_DELAY 30
 #define MATRIX_SETTLE_DELAY 30
 
-// 起動時のUSB接続待ち時間を設定(2行)
-#define SPLIT_USB_TIMEOUT 2000
-#define SPLIT_USB_TIMEOUT_POLL 10
 // Split parameters
 #define SOFT_SERIAL_PIN         D2
 #define SPLIT_HAND_MATRIX_GRID  F7, D7
 #define SPLIT_USB_DETECT
+// 起動時のUSB接続待ち時間を設定(2行)
+#define SPLIT_USB_TIMEOUT 2000
+#define SPLIT_USB_TIMEOUT_POLL 10
+
 #ifdef OLED_ENABLE
 #    define SPLIT_OLED_ENABLE
 #endif
