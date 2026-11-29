@@ -84,11 +84,9 @@ static void duplex_scan_raw(matrix_row_t out_matrix[]) {
 
     // scan row to column.
     for (uint8_t col = 0; col < PINNUM_COL; col++) {
-        // 他のCOLピンが確実にInputHighになっていることを確認
+        // 他のCOLピンが確実に非選択状態になっていることを確認
         for (uint8_t other = 0; other < PINNUM_COL; other++) {
-            // 他のCOLピンが確実に非選択状態になっていることを確認
-            for (uint8_t other = 0; other < PINNUM_COL; other++) {
-                if (other != col) set_pin_input(col_pins[other]);  // setPinInputHigh → set_pin_input
+            if (other != col) set_pin_input(col_pins[other]);
         }
         set_pin_output(col_pins[col]);
         matrix_output_select_delay();
