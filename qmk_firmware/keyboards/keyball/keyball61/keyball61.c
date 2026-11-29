@@ -29,6 +29,12 @@ void board_init(void) {
     setPinInputHigh(F7);  // GP26
     setPinInputHigh(D7);  // GP6
 
+    // COL_PINSのフローティング防止（全列）
+    setPinInputHigh(F4);  // GP29
+    setPinInputHigh(F5);  // GP28
+    setPinInputHigh(F6);  // GP27
+    // F7はすでに上で設定済み
+
     // ROW_PINSのフローティング防止
     setPinInputHigh(D4);  // GP4
     setPinInputHigh(C6);  // GP5
