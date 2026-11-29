@@ -29,8 +29,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 // マトリクススキャン時の安定待ち時間を長めにする（デフォルトは1〜5μs程度）1行
 // RP2040の単位はナノ秒なので、設定値を１０００倍しないとダメ
 // 行・列スキャン切り替え時にウェイト(セトリング)する ！行
-#define MATRIX_IO_DELAY 50000
-#define MATRIX_SETTLE_DELAY 50000
+#define MATRIX_IO_DELAY 0
+#define MATRIX_SETTLE_DELAY 0
 
 // Split parameters
 #define SOFT_SERIAL_PIN         D2
