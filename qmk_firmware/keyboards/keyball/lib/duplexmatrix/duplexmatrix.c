@@ -83,19 +83,23 @@ static void duplex_scan_raw(matrix_row_t out_matrix[]) {
     }
 
     // scan row to column.
-    for (uint8_t col = 0; col < PINNUM_COL; col++) {
-        set_pin_output(col_pins[col]);
-        matrix_output_select_delay();
-        matrix_row_t shifter = ((matrix_row_t)1) << (col + PINNUM_COL);
-        for (uint8_t row = 0; row < PINNUM_ROW; row++) {
-            if (!get_pin(row_pins[row])) {
-                out_matrix[row] |= shifter;
-            }
-        }
-        set_pin_input(col_pins[col]);
-        matrix_output_unselect_delay(col, false);
+// scan row to column.
+for (uint8_t col = 0; col < PINNUM_COL; col++) {
+    // 他のCOLピンが確実にInputHighになっていることを確認
+    for (uint8_t other = 0; other < PINNUM_COL; other++) {
+        if (other != col) setPinInputHigh(col_pins[other]);
     }
-
+    set_pin_output(col_pins[col]);
+    matrix_output_select_delay();
+    matrix_row_t shifter = ((matrix_row_t)1) << (col + PINNUM_COL);
+    for (uint8_t row = 0; row < PINNUM_ROW; row++) {
+        if (!get_pin(row_pins[row])) {
+            out_matrix[row] |= shifter;
+        }
+    }
+    set_pin_input(col_pins[col]);
+    matrix_output_unselect_delay(col, false);
+}
     duplex_scan_raw_post_kb(out_matrix);
 }
 
