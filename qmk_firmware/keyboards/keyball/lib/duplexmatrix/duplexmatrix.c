@@ -40,8 +40,13 @@ static pin_t row_pins[PINNUM_ROW] = MATRIX_ROW_PINS;
 static pin_t col_pins[PINNUM_COL] = MATRIX_COL_PINS;
 
 static inline void set_pin_input(pin_t pin) {
+#ifdef MATRIX_UNSELECT_DRIVE_HIGH
+    setPinOutput(pin);
+    writePinHigh(pin);
+#else
     setPinInputHigh(pin);
-    wait_us(100);  // プルアップが安定するまで待つ
+    wait_us(100);
+#endif
 }
 
 static void set_pins_input(pin_t* pins, uint8_t n) {
