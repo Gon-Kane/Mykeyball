@@ -33,11 +33,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 // Split parameters
 #define SOFT_SERIAL_PIN         D2
-#define SPLIT_HAND_MATRIX_GRID  F7, D7
+//#define SPLIT_HAND_MATRIX_GRID  F7, D7
 #define SPLIT_USB_DETECT
 // 起動時のUSB接続待ち時間を設定(2行)
 #define SPLIT_USB_TIMEOUT 2000
 #define SPLIT_USB_TIMEOUT_POLL 10
+// SPLIT_HAND_MATRIX_GRIDを削除し、USB接続で左右を判定する
+// （USBが刺さっている側 = マスター = 右手）
 
 #ifdef OLED_ENABLE
 #    define SPLIT_OLED_ENABLE
@@ -57,7 +59,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #    define SPI_SCK_PIN B1
 #    define SPI_MOSI_PIN B2
 #    define SPI_MISO_PIN B3
-#    define SPLIT_HAND_MATRIX_GRID_LOW_IS_LEFT
+//#    define SPLIT_HAND_MATRIX_GRID_LOW_IS_LEFT
+// SPLIT_HAND_MATRIX_GRIDを削除し、USB接続で左右を判定する
+// （USBが刺さっている側 = マスター = 右手）
 #endif
 
 // RGB LED settings
