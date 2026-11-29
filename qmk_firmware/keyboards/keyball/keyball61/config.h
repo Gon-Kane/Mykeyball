@@ -30,7 +30,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 // RP2040の単位はナノ秒なので、設定値を１０００倍しないとダメ
 // 行・列スキャン切り替え時にウェイト(セトリング)する ！行
 #define MATRIX_IO_DELAY 0
-#define MATRIX_SETTLE_DELAY 0
+#define MATRIX_SETTLE_DELAY 30000
 
 // Split parameters
 #define SOFT_SERIAL_PIN         D2
