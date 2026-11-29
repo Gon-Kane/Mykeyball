@@ -50,8 +50,10 @@ static void set_pins_input(pin_t* pins, uint8_t n) {
 }
 
 static inline void set_pin_output(pin_t pin) {
-    setPinOutput(pin);
-    writePinLow(pin);
+    ATOMIC_BLOCK_FORCEON {
+        setPinOutput(pin);
+        writePinLow(pin);
+    }
 }
 
 static inline bool get_pin(pin_t pin) {
