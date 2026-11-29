@@ -21,6 +21,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "lib/keyball/keyball.h"
 
 //////////////////////////////////////////////////////////////////////////////
+// RP2040はリセット直後にGPIOがフローティングになるため、
+// SPLIT_HAND_MATRIX_GRIDで使うピンを起動直後にプルアップする
+#ifdef MCU_RP
+void board_init(void) {
+    setPinInputHigh(F7);  // GP26: 右手側はHIGHのまま → 右手と判定される
+    setPinInputHigh(D7);  // GP6:  念のため同様に設定
+}
+#endif
 
 // clang-format off
 matrix_row_t matrix_mask[MATRIX_ROWS] = {
