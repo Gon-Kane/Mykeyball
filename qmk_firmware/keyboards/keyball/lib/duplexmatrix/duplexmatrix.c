@@ -67,6 +67,20 @@ static inline bool get_pin(pin_t pin) {
     return readPin(pin);
 }
 
+#ifdef MATRIX_UNSELECT_DRIVE_HIGH
+// Output High状態のピンを読み取る：一時的にInputに切り替えて読む
+static inline bool read_pin_input(pin_t pin) {
+    setPinInputHigh(pin);
+    wait_us(10);
+    bool val = readPin(pin);
+    setPinOutput(pin);
+    writePinHigh(pin);
+    return val;
+}
+#else
+#    define read_pin_input(pin) readPin(pin)
+#endif
+
 __attribute__((weak)) void duplex_scan_raw_post_kb(matrix_row_t out_matrix[]) {}
 
 static void duplex_scan_raw(matrix_row_t out_matrix[]) {
@@ -93,7 +107,7 @@ static void duplex_scan_raw(matrix_row_t out_matrix[]) {
         matrix_output_select_delay();
         matrix_row_t shifter = ((matrix_row_t)1) << (col + PINNUM_COL);
         for (uint8_t row = 0; row < PINNUM_ROW; row++) {
-            if (!get_pin(row_pins[row])) {
+            if (!read_pin_input(row_pins[row])) {
                 out_matrix[row] |= shifter;
             }
         }
