@@ -43,6 +43,7 @@ static inline void set_pin_input(pin_t pin) {
 #ifdef MATRIX_UNSELECT_DRIVE_HIGH
     setPinOutput(pin);
     writePinHigh(pin);
+    wait_us(10);
 #else
     setPinInputHigh(pin);
     wait_us(100);
