@@ -58,7 +58,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #    define SPI_MOSI_PIN B2
 #    define SPI_MISO_PIN B3
 #    define SPLIT_HAND_MATRIX_GRID_LOW_IS_LEFT
-#    define MATRIX_UNSELECT_DRIVE_HIGH
+//#    define MATRIX_UNSELECT_DRIVE_HIGH
 #endif
 
 // RGB LED settings
