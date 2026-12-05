@@ -59,6 +59,9 @@ matrix_row_t matrix_mask[MATRIX_ROWS] = {
 // clang-format on
 
 void keyball_on_adjust_layout(keyball_adjust_t v) {
+#ifdef CONSOLE_ENABLE
+    uprintf("isLeftHand=%u thisHand=%u\n", (uint8_t)isLeftHand, (uint8_t)(isLeftHand ? 0 : 1));
+#endif
 #ifdef RGBLIGHT_ENABLE
     // adjust RGBLIGHT's clipping and effect ranges
     uint8_t lednum_this = keyball.this_have_ball ? 34 : 37;
