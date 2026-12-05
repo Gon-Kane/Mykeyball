@@ -19,6 +19,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include QMK_KEYBOARD_H
 
 #include "quantum.h"
+#include "print.h"
+
+void keyboard_post_init_user(void) {
+  debug_enable = true;
+  debug_matrix = true;   // キーマトリックス（押下位置）のログを出す場合
+  // debug_keyboard = true; // キーボード全体のデバッグログ
+  // debug_mouse = true;    // トラックボールなどマウス関連のログを出す場合
+}
+
 
 // clang-format off
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
