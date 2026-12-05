@@ -60,7 +60,7 @@ matrix_row_t matrix_mask[MATRIX_ROWS] = {
 
 void keyball_on_adjust_layout(keyball_adjust_t v) {
 #ifdef CONSOLE_ENABLE
-    uprintf("isLeftHand=%u thisHand=%u\n", (uint8_t)isLeftHand, (uint8_t)(isLeftHand ? 0 : 1));
+    uprintf("isLeftHand=%u\n", (uint8_t)is_keyboard_left());
 #endif
 #ifdef RGBLIGHT_ENABLE
     // adjust RGBLIGHT's clipping and effect ranges
