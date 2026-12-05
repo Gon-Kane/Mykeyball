@@ -19,6 +19,10 @@ AUDIO_ENABLE = no           # Audio output
 # Keyball61 is split keyboard.
 SPLIT_KEYBOARD = yes
 
+# Duplex matrix.
+CUSTOM_MATRIX = lite
+SRC += lib/duplexmatrix/duplexmatrix.c
+
 # Optical sensor driver for trackball.
 POINTING_DEVICE_ENABLE = yes
 POINTING_DEVICE_DRIVER = custom
