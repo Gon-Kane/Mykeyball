@@ -43,7 +43,6 @@ static inline void set_pin_input(pin_t pin) {
 #ifdef MATRIX_UNSELECT_DRIVE_HIGH
     setPinOutput(pin);
     writePinHigh(pin);
-    wait_us(50);
 #else
     setPinInputHigh(pin);
     wait_us(100);
@@ -67,20 +66,6 @@ static inline bool get_pin(pin_t pin) {
     return readPin(pin);
 }
 
-#ifdef MATRIX_UNSELECT_DRIVE_HIGH
-// Output High状態のピンを読み取る：一時的にInputに切り替えて読む
-static inline bool read_pin_input(pin_t pin) {
-    setPinInputHigh(pin);
-    wait_us(10);
-    bool val = readPin(pin);
-    setPinOutput(pin);
-    writePinHigh(pin);
-    return val;
-}
-#else
-#    define read_pin_input(pin) readPin(pin)
-#endif
-
 __attribute__((weak)) void duplex_scan_raw_post_kb(matrix_row_t out_matrix[]) {}
 
 static void duplex_scan_raw(matrix_row_t out_matrix[]) {
@@ -98,12 +83,11 @@ static void duplex_scan_raw(matrix_row_t out_matrix[]) {
     }
 
     // scan row to column.
-    // ROW->COLスキャン前に全ROWピンをInputHighにする。
-    // MATRIX_UNSELECT_DRIVE_HIGH時、COL->ROWスキャン後にROWがOutput Highになっており、
-    // そのままだとダイオード経由のLow信号をRP2040が出力で押し返してしまう。
-    set_pins_input(row_pins, PINNUM_ROW);
-    wait_us(10);
     for (uint8_t col = 0; col < PINNUM_COL; col++) {
+        // 他のCOLピンが確実に非選択状態になっていることを確認
+        for (uint8_t other = 0; other < PINNUM_COL; other++) {
+            if (other != col) set_pin_input(col_pins[other]);
+        }
         set_pin_output(col_pins[col]);
         matrix_output_select_delay();
         matrix_row_t shifter = ((matrix_row_t)1) << (col + PINNUM_COL);
