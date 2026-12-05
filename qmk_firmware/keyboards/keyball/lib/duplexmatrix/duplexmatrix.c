@@ -83,6 +83,9 @@ static void duplex_scan_raw(matrix_row_t out_matrix[]) {
     }
 
     // scan row to column.
+    static uint16_t debug_count = 0;
+    bool do_debug = (++debug_count % 500 == 0);
+
     for (uint8_t col = 0; col < PINNUM_COL; col++) {
         // 他のCOLピンが確実に非選択状態になっていることを確認
         for (uint8_t other = 0; other < PINNUM_COL; other++) {
@@ -91,6 +94,15 @@ static void duplex_scan_raw(matrix_row_t out_matrix[]) {
         set_pin_output(col_pins[col]);
         matrix_output_select_delay();
         matrix_row_t shifter = ((matrix_row_t)1) << (col + PINNUM_COL);
+
+        if (do_debug) {
+            uprintf("R2C col=%u: row_pins=", col);
+            for (uint8_t row = 0; row < PINNUM_ROW; row++) {
+                uprintf("%u", readPin(row_pins[row]) ? 1 : 0);
+            }
+            uprintf("\n");
+        }
+
         for (uint8_t row = 0; row < PINNUM_ROW; row++) {
             if (!get_pin(row_pins[row])) {
                 out_matrix[row] |= shifter;
