@@ -98,16 +98,17 @@ static void duplex_scan_raw(matrix_row_t out_matrix[]) {
     }
 
     // scan row to column.
+    // ROW->COLスキャン前に全ROWピンをInputHighにする。
+    // MATRIX_UNSELECT_DRIVE_HIGH時、COL->ROWスキャン後にROWがOutput Highになっており、
+    // そのままだとダイオード経由のLow信号をRP2040が出力で押し返してしまう。
+    set_pins_input(row_pins, PINNUM_ROW);
+    wait_us(10);
     for (uint8_t col = 0; col < PINNUM_COL; col++) {
-        // 他のCOLピンが確実に非選択状態になっていることを確認
-        for (uint8_t other = 0; other < PINNUM_COL; other++) {
-            if (other != col) set_pin_input(col_pins[other]);
-        }
         set_pin_output(col_pins[col]);
         matrix_output_select_delay();
         matrix_row_t shifter = ((matrix_row_t)1) << (col + PINNUM_COL);
         for (uint8_t row = 0; row < PINNUM_ROW; row++) {
-            if (!read_pin_input(row_pins[row])) {
+            if (!get_pin(row_pins[row])) {
                 out_matrix[row] |= shifter;
             }
         }
